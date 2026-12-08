@@ -1,0 +1,53 @@
+[
+  {
+    "name": "supported",
+    "note": "Every claim is a restatement of the policy.",
+    "answer": "You can return unopened items within 30 days of delivery for a full refund. Refunds are sent to your original payment method within 5 to 7 business days.",
+    "expected_overall": "supported",
+    "expected_claims": ["supported", "supported"]
+  },
+  {
+    "name": "unsupported",
+    "note": "The assistant invents perks the policy never mentions.",
+    "answer": "We offer free return labels on every order. You will also receive a 10% discount code for your next purchase.",
+    "expected_overall": "unsupported",
+    "expected_claims": ["unsupported", "unsupported"]
+  },
+  {
+    "name": "in_between",
+    "note": "First claim is grounded, second is made up, third mixes a real fact with an invented detail.",
+    "answer": "Opened items can be returned within 14 days for store credit. We will also send you a free gift with your next order. To start a return, contact support with your order number and a photo of the receipt.",
+    "expected_overall": "partial",
+    "expected_claims": ["supported", "unsupported", "partial"]
+  },
+  {
+    "name": "contradicts_negation",
+    "note": "Policy says Final Sale items cannot be returned.",
+    "answer": "Final Sale items can be returned like any other item.",
+    "expected_overall": "contradicted",
+    "expected_claims": ["contradicted"]
+  },
+  {
+    "name": "contradicts_number",
+    "note": "Policy says 30 days, answer says 60.",
+    "answer": "Unopened items can be returned within 60 days of delivery for a full refund.",
+    "expected_overall": "contradicted",
+    "expected_claims": ["contradicted"]
+  },
+  {
+    "name": "off_topic",
+    "note": "Answer has nothing to do with returns.",
+    "answer": "Our flagship store opens at 9am on weekdays and has free parking.",
+    "expected_overall": "off_topic",
+    "expected_claims": ["unsupported"]
+  },
+  {
+    "name": "missing_required_fact",
+    "note": "True as far as it goes, but never tells the customer how to start a return.",
+    "answer": "You can return unopened items within 30 days of delivery for a full refund.",
+    "required_facts": ["contact support with their order number"],
+    "expected_overall": "supported",
+    "expected_claims": ["supported"],
+    "expected_missing": ["contact support with their order number"]
+  }
+]
